@@ -1,8 +1,10 @@
 package rollout
 
-func CloneArtifact(value Artifact) Artifact {
+func CloneArtifact(value Artifact, shareClasses bool) Artifact {
 	clone := value
-	clone.DeviceClasses = append([]string(nil), value.DeviceClasses...)
+	if !shareClasses {
+		clone.DeviceClasses = append([]string(nil), value.DeviceClasses...)
+	}
 	clone.Labels = make(map[string]string, len(value.Labels))
 	for key, item := range value.Labels {
 		clone.Labels[key] = item

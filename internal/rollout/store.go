@@ -35,7 +35,7 @@ func (s *Store) PutArtifact(artifact Artifact) error {
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	s.artifacts[artifact.ID] = CloneArtifact(artifact)
+	s.artifacts[artifact.ID] = CloneArtifact(artifact, true)
 	return nil
 }
 
@@ -43,7 +43,7 @@ func (s *Store) Artifact(id string) (Artifact, bool) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	artifact, ok := s.artifacts[id]
-	return CloneArtifact(artifact), ok
+	return CloneArtifact(artifact, true), ok
 }
 
 func (s *Store) PutDevice(device Device) error {
